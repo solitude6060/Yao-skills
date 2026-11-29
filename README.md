@@ -124,6 +124,7 @@ match the work. Selection depends on the agent and the available tools.
 | [explain-the-number](skills/explain-the-number/SKILL.md) | Before reporting or acting on a measured number (speedup, latency, benchmark or evaluation metric): name what limits it, rule out that it measured something else, and keep run count, spread and limiter with it. Adapted from pstack (MIT). |
 | [blast-radius](skills/blast-radius/SKILL.md) | Before shipping a small change I do not trust yet: find breakage beyond the diff and prove the one fact it is safe because of by running real code. Adapted from pstack (MIT). |
 | [formal-verification](skills/formal-verification/SKILL.md) | When concurrency, retries, state machines or parsers need more than tests: verify one property with a model checker or verifier, show it can fail, and leave a project-local skill to recheck it. Adapted from pstack (MIT). |
+| [interview-deck](skills/interview-deck/SKILL.md) | When preparing technical interview decks: one evidence-backed story per project, Supplementary sections instead of backups, role calibration, decks built from one reviewed baseline, and audit and visual checks. |
 
 Three more are driven by what I ask for:
 
