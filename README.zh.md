@@ -103,6 +103,7 @@ Skill（技能）是一組讓 agent（代理）在特定任務中載入的指引
 | [explain-the-number](skills/explain-the-number/SKILL.zh.md) | 回報或根據量到的數字（加速比、延遲、benchmark、評估指標）做決定前：找出限制它的因素、排除量到別的東西的可能，並把次數、變異與限制因素跟數字一起記錄。改編自 pstack（MIT）。 |
 | [blast-radius](skills/blast-radius/SKILL.zh.md) | 小改動還不能信任就要上線前：找出 diff 以外會壞的地方，並用實際執行程式證明它之所以安全的那個事實。改編自 pstack（MIT）。 |
 | [formal-verification](skills/formal-verification/SKILL.zh.md) | 並行、重試、狀態機或 parser 光靠測試不夠時：用 model checker 或 verifier 驗證一個性質、示範它會失敗，並留下專案內可重跑的 skill。改編自 pstack（MIT）。 |
+| [experiment-analysis](skills/experiment-analysis/SKILL.zh.md) | 把做完的實驗結果整理成分析報告、頁面或簡報時：摘要放最前面、確認性與合併及探索性證據分開並列、區間圖、每節的限制說明與數字出處、完整實驗索引。 |
 | [interview-deck](skills/interview-deck/SKILL.zh.md) | 準備技術面試簡報時：每個專案講一個有證據的故事、用 Supplementary 取代備用頁、依職級調整、從一份審過的基準建出各版本，並做稽核與視覺檢查。 |
 
 另外三個則依我的要求使用：
