@@ -5,7 +5,7 @@
 | Date | Observation | Consequence | Rule now |
 |---|---|---|---|
 | 2026-11-24 evening | An agent ran `until squeue ...; do sleep 15; done` style loops on the login node (15–20 s interval, one about 17 min) | Administrator e-mail to the account owner; the shared SSH connection was closed | No polling; single queries minutes apart |
-| 2026-12 (reply date) | A vLLM inference engine ran on the login node | Monitoring blacklisted the account, logged it out and suspended service without notice; unlocked after the owner contacted the administrator | No process over 15 CPU minutes, no server, at most 16 processes on the login node |
+| 2026-12 (reply date) | A vLLM inference engine ran on the login node | Monitoring blacklisted the account, logged it out and suspended service without notice; unlocked after the account holder contacted the administrator | No process over 15 CPU minutes, no server, at most 16 processes on the login node |
 
 ## Failed jobs and their fixes
 

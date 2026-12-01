@@ -6,8 +6,9 @@ argument-hint: "<host> <task>"
 
 # NCHC HPC (Nano5, TWCC V100)
 
-NCHC (國網中心) suspends accounts without warning for login-node misuse. Two administrator actions in 2026 came from
-agent behaviour: a status-polling loop, and a vLLM server on the login node (the account was locked, then unlocked).
+NCHC (國網中心) suspends accounts without warning for login-node misuse. Two administrator actions in 2026 followed
+login-node misuse: a status-polling loop run by an agent, and a vLLM server on the login node (the account was locked,
+then unlocked).
 Rules with sources: [references/site-rules.md](references/site-rules.md). Incidents, failed jobs and job templates:
 [references/incidents-and-templates.md](references/incidents-and-templates.md).
 
@@ -35,7 +36,7 @@ Never on the login node:
 | Any server: vLLM, Ollama, Jupyter, TensorBoard, HTTP | a service reachable from any IP is killed | start it inside the job, bound to `127.0.0.1` (vLLM `--host 127.0.0.1`; Ollama `OLLAMA_HOST=127.0.0.1:<port>`) |
 | More than 16 concurrent jobs, for tests or compiles (`make -j`, workers) | forbidden; enforcement not stated | compile or test in a `dev` job |
 | Loops of `squeue`, `sacct`, `nvidia-smi`, `df`, `du`, `watch` | under 30 s apart for over 10 min is treated as an attack | one query, minutes apart; read the job's own log |
-| Model download that needs a running server (`ollama pull`) | counts as a service | pull inside a `dev` job (compute nodes had internet in 2026-11) |
+| Model download that needs a running server (`ollama pull`) | not named by the administrator; treated as a service (conservative reading) | pull inside a `dev` job (compute nodes had internet in 2026-11) |
 
 After a warning or logout, the account holder can run `qs` to see whether monitoring has flagged the account.
 

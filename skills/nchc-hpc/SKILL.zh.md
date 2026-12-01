@@ -3,8 +3,8 @@
 英文 [SKILL.md](SKILL.md) 是執行規範。規定與出處在 [references/site-rules.md](references/site-rules.md)；事件紀錄、
 失敗工作與工作腳本範本在 [references/incidents-and-templates.md](references/incidents-and-templates.md)。
 
-國網中心對登入節點的不當使用會直接停權，不另行通知。2026 年有兩次管理員處置是 agent 的行為造成的：一次是狀態
-查詢迴圈，一次是在登入節點跑 vLLM 推理服務（帳號被鎖，之後解除）。
+國網中心對登入節點的不當使用會直接停權，不另行通知。2026 年有兩次管理員處置起因於登入節點的不當使用：一次是
+agent 跑的狀態查詢迴圈，一次是在登入節點跑 vLLM 推理服務（帳號被鎖，之後解除）。
 
 ## 1. 帳號持有人的關卡（先確認）
 
@@ -27,7 +27,7 @@
 | 任何服務：vLLM、Ollama、Jupyter、TensorBoard、HTTP | 可從任何 IP 連到的服務直接砍 | 在工作裡啟動並綁 `127.0.0.1`（vLLM 用 `--host 127.0.0.1`；Ollama 用 `OLLAMA_HOST=127.0.0.1:<port>`） |
 | 同時跑超過 16 個工作，不論測試或編譯（`make -j`、多個 worker） | 禁止；處置方式未說明 | 在 `dev` 工作裡編譯或測試 |
 | 迴圈跑 `squeue`、`sacct`、`nvidia-smi`、`df`、`du`、`watch` | 間隔小於 30 秒且持續超過 10 分鐘會被當成攻擊 | 單次查詢、間隔數分鐘；讀工作自己的紀錄檔 |
-| 需要啟動服務的模型下載（`ollama pull`） | 算是服務 | 在 `dev` 工作裡下載（2026-11 實測計算節點可連外） |
+| 需要啟動服務的模型下載（`ollama pull`） | 管理員未明說；保守起見視為服務 | 在 `dev` 工作裡下載（2026-11 實測計算節點可連外） |
 
 收到警告或被登出後，帳號持有人可以執行 `qs` 查看帳號是否被監控系統盯上。
 
