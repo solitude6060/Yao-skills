@@ -31,7 +31,7 @@
 #SBATCH --mem=64G
 #SBATCH -t 09:00:00               # one job's wall-time limit; check the allowance separately
 #SBATCH -J <name>
-#SBATCH -o /home/<user>/<project>/logs/<name>_%j.out   # absolute; the directory must exist before sbatch
+#SBATCH -o /home/<user>/<project>/logs/<name>_%j.out   # absolute; before sbatch: mkdir -p and test -w that directory
 set -uo pipefail
 cd /home/<user>/<project> || exit 1
 date -Is; hostname
@@ -48,7 +48,7 @@ for i in $(seq 90); do
 done
 [ $ready = 1 ] || { echo "server not ready"; exit 1; }
 <load the target model once>
-# Ollama: OLLAMA_HOST=127.0.0.1:$PORT ollama ps | grep <model> | grep -q GPU
+# Ollama: OLLAMA_HOST=127.0.0.1:$PORT ollama ps | awk -v m="<model:tag>" '$1==m' | grep -q GPU
 <check that the loaded model runs on the GPU> || { echo "model not on GPU; stopping"; exit 1; }
 /home/<user>/<project>/env/bin/python <runner> --url http://127.0.0.1:$PORT --out "$OUT"
 rc=$?; date -Is; exit $rc
@@ -69,10 +69,14 @@ same reviewed script with `srun`; never run it in the `salloc` shell itself (tha
 ## Model download on the login node (Ollama)
 
 ```bash
-export OLLAMA_HOST=127.0.0.1:<port> OLLAMA_MODELS=/work/<user>/<project>/models
-<ollama>/bin/ollama serve > pull_serve.log 2>&1 & SP=$!; trap 'kill $SP 2>/dev/null' EXIT
-sleep 3; ss -ltn | grep -q "127.0.0.1:<port>" || { echo "not loopback; stopping"; exit 1; }
-<ollama>/bin/ollama pull <model:tag>
+( # subshell: the server stops when the pull ends, fails or is interrupted
+  export OLLAMA_HOST=127.0.0.1:<port> OLLAMA_MODELS=/work/<user>/<project>/models
+  <ollama>/bin/ollama serve > pull_serve.log 2>&1 & SP=$!
+  trap 'kill $SP 2>/dev/null' EXIT INT TERM
+  sleep 3
+  ss -ltnp | grep -q "127.0.0.1:<port> .*pid=$SP," || { echo "not listening on loopback; stopping"; exit 1; }
+  <ollama>/bin/ollama pull <model:tag>
+)
 ```
 
 ## Offline job environment
