@@ -16,8 +16,8 @@ Rules with sources: [references/site-rules.md](references/site-rules.md). Incide
 
 - **GPU hours are the project's money.** Run on NCHC only when the account holder approved that run. `salloc` and
   `srun` spend the same budget as `sbatch`.
-- **Review the exact job script before `sbatch`, `srun` or `salloc`** (all three are billed jobs), preferably by a second model, bound to the script's SHA-256; keep the
-  review beside the job files. Fix accepted findings; submit only a script whose hash matches the approved review.
+- **Before `sbatch`, `srun` or `salloc`** (all three are billed jobs), have an additional agent review the exact job
+  script, bound to the script's SHA-256; keep the review beside the job files. Fix accepted findings; submit only a script whose hash matches the approved review.
 - **Allowance:** read the project's own record. `-t` limits one job's wall time only: subtract GPU-hours already used
   from the approved total, then compare the rest with GPUs × `-t` over running, pending and new jobs. Report measured hours before asking for more.
 - **Login:** the account holder opens the SSH connection with a one-time password (a ControlMaster connection lets the
@@ -43,7 +43,8 @@ After a warning or logout, the account holder can run `qs` to see whether monito
 
 ## 3. Choosing how to run
 
-1. Fits on a local GPU? Run it locally.
+1. Tell the user the run spends project money (GPUs × hours × rate) and suggest a cheaper path first: a local GPU, a
+   short `dev` check, fewer GPUs or a tighter `-t`.
 2. Short check under 2 h → `sbatch -p dev`. For an agent, a batch job beats `salloc`: an allocation is billed until its
    shell exits, and an agent session cannot keep that shell.
 3. If interactive work is unavoidable (an `salloc` shell stays on the login node; work starts only through `srun` or `ssh` to the allocated node, after checking `hostname`): `srun -A <PROJECT> -p dev --gpus-per-node=1 --ntasks=1 -t 00:30:00 <command>`,
@@ -75,5 +76,5 @@ platform is ending: confirm the service and endpoint and back up data before pla
 
 ## 7. When an account is warned or locked
 
-Stop all automated commands on that host. Record the administrator text, the process and the time from `date` in the
-project's records, add the incident to the reference file, and fix the cause before the next session uses the host.
+Stop all automated commands on that host. Record the administrator text, the process and the `date` time in the project
+records and the reference file; fix the cause before the host is used again.
