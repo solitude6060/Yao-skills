@@ -17,8 +17,8 @@ Rules with sources: [references/site-rules.md](references/site-rules.md). Incide
   `srun` spend the same budget as `sbatch`.
 - **Review the exact job script before `sbatch`**, preferably by a second model, bound to the script's SHA-256; keep the
   review beside the job files. Fix accepted findings; submit only a script whose hash matches the approved review.
-- **Allowance:** read the project's own record. `-t` limits one job's wall time only: sum GPUs × `-t` over this job
-  and every queued job, and compare with the approved hours. Report measured hours before asking for more.
+- **Allowance:** read the project's own record. `-t` limits one job's wall time only: subtract GPU-hours already used
+  from the approved total, then compare the rest with GPUs × `-t` over running, pending and new jobs. Report measured hours before asking for more.
 - **Login:** the account holder opens the SSH connection with a one-time password (a ControlMaster connection lets the
   agent reuse it). If it is closed, ask them to log in again. Never attempt the login yourself; three failures lock the
   account for 15 minutes.
