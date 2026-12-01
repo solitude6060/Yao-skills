@@ -92,4 +92,7 @@ item 4: no login for 6 months triggers a suspension notice. Article 13: after te
 
 The vLLM quickstart states that `vllm serve` listens on `localhost:8000` by default; other vLLM pages and older releases
 differ. Pass `--host 127.0.0.1` explicitly and check the address in the server log. Ollama takes the address from
-`OLLAMA_HOST=127.0.0.1:<port>` and has no `--host` flag (https://docs.ollama.com/faq).
+`OLLAMA_HOST=127.0.0.1:<port>` and has no `--host` flag; its default bind is `127.0.0.1:11434`
+(https://docs.ollama.com/faq). Measured 2026-12-02 with Ollama 0.32.9: a temporary server for `ollama pull` listened on
+127.0.0.1 only (`ss -ltnp`), and a 398 MB pull used 0.87 CPU s in the server and 0.04 CPU s in the client, far below
+the 15 CPU-minute limit.

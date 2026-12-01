@@ -16,7 +16,7 @@ Rules with sources: [references/site-rules.md](references/site-rules.md). Incide
 
 - **GPU hours are the project's money.** Run on NCHC only when the account holder approved that run. `salloc` and
   `srun` spend the same budget as `sbatch`.
-- **Review the exact job script before `sbatch`**, preferably by a second model, bound to the script's SHA-256; keep the
+- **Review the exact job script before `sbatch`, `srun` or `salloc`** (all three are billed jobs), preferably by a second model, bound to the script's SHA-256; keep the
   review beside the job files. Fix accepted findings; submit only a script whose hash matches the approved review.
 - **Allowance:** read the project's own record. `-t` limits one job's wall time only: subtract GPU-hours already used
   from the approved total, then compare the rest with GPUs × `-t` over running, pending and new jobs. Report measured hours before asking for more.
@@ -26,7 +26,9 @@ Rules with sources: [references/site-rules.md](references/site-rules.md). Incide
 
 ## 2. The login node is not a compute node
 
-Allowed: edit files, `sbatch`/`squeue`/`sacct`/`scancel` once each, short compiles, `git`, short `pip`/`conda` installs.
+Allowed: edit files, `sbatch`/`squeue`/`sacct`/`scancel` once each, short compiles, `git`, short `pip`/`conda` installs,
+and model downloads: `ollama pull` through a temporary server bound to `127.0.0.1` (the default), stopped after the
+pull (398 MB used 0.9 CPU s, measured 2026-12-02).
 
 Never on the login node:
 
@@ -36,7 +38,6 @@ Never on the login node:
 | Any server: vLLM, Ollama, Jupyter, TensorBoard, HTTP | a service reachable from any IP is killed | start it inside the job, bound to `127.0.0.1` (vLLM `--host 127.0.0.1`; Ollama `OLLAMA_HOST=127.0.0.1:<port>`) |
 | More than 16 concurrent jobs, for tests or compiles (`make -j`, workers) | forbidden; enforcement not stated | compile or test in a `dev` job |
 | Loops of `squeue`, `sacct`, `nvidia-smi`, `df`, `du`, `watch` | under 30 s apart for over 10 min is treated as an attack | one query, minutes apart; read the job's own log |
-| Model download that needs a running server (`ollama pull`) | not named by the administrator; treated as a service (conservative reading) | pull inside a `dev` job (compute nodes had internet in 2026-11) |
 
 After a warning or logout, the account holder can run `qs` to see whether monitoring has flagged the account.
 
