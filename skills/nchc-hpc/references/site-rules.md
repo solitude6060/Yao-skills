@@ -43,7 +43,7 @@ cores per GPU (`CPU per node specification of 16 exceeds the limit (1 * 12)`).
 |---|---|---|
 | `sbatch` | recommended; `--account` required | https://man.twcc.ai/5ibTes2ZQkOg1vCY2tEr5Q |
 | `srun`, `salloc` | interactive; the allocation stays billed until the `salloc` shell exits; work may be lost if the login node fails | same page, https://man.twcc.ai/m3awY_RDRY-RlbR6ahYutQ |
-| `sacct` | default window is the last 24 hours | same page |
+| `sacct` | the Nano5 page says the default window is the last 24 hours; Slurm's own documentation says it starts at midnight of the current day and changes with options. For allowance accounting pass `-S`/`-E` or job IDs | same page, https://slurm.schedmd.com/sacct.html |
 | `wallet [PROJECT_ID]` | project balance; must be positive to submit. Did not run in a non-interactive session (2026-11-24) | https://man.twcc.ai/VWGikJfRQ5KjT-DOKQu21g |
 
 ## Transfer node
@@ -65,6 +65,7 @@ HFS storage notice (https://iservice.nchc.org.tw/nchc_service/nchc_service_qa.ph
 - Changing access times (`touch` or scripts) to dodge the purge is forbidden; repeated violation can suspend access.
 - `/tmp` on login and transfer nodes is cleaned at irregular times.
 - No private data unrelated to computation or research.
+- Large outputs and checkpoints belong in `/work` (the notice's intended use); copy them back before the 28-day purge.
 - Quotas measured on Nano5 (2026-11-24): `/home` 100 GB, `/work` 100 GB. The TWCC price page states
   a 1,536 GB `/work` allowance for NSTC projects; whether that applies to Nano5 is not verified.
 
